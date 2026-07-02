@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>For Karuna ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --card-bg: rgba(255,255,255,.15);
+  --accent: #ff3366;
+  --muted: rgba(255,255,255,.85);
+}
+
+/* Reset */
+*{box-sizing:border-box;margin:0;padding:0}
+
+html,body{height:100%}
+
+body{
+  font-family:Poppins,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(-45deg,#ff5f6d,#ffc371,#ff758c,#7f7fd5);
+  background-size:400% 400%;
+  animation:bg 12s ease infinite;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce){
+  body{animation:none}
+}
+
+@keyframes bg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.card{
+  width:92%;
+  max-width:740px;
+  margin:24px;
+  background:var(--card-bg);
+  backdrop-filter:blur(15px);
+  padding:28px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+  color:white;
+  position:relative;
+  overflow:visible;
+}
+
+/* Photo */
+.card__photo{
+  width:160px;
+  height:160px;
+  border-radius:50%;
+  object-fit:cover;
+  border:5px solid white;
+  margin:0 auto 16px;
+  display:block;
+  box-shadow:0 0 20px rgba(255,255,255,.6);
+}
+
+/* Heading */
+h1{
+  font-family:"Dancing Script",cursive;
+  font-size:48px;
+  line-height:1;
+  margin:.25rem 0 6px;
+}
+
+/* Typing text (aria-live updated) */
+#typing{
+  font-size:18px;
+  line-height:1.6;
+  min-height:120px;
+  margin:10px 0 18px;
+  color:var(--muted);
+  white-space:pre-wrap;
+  word-break:break-word;
+}
+
+/* Buttons */
+.controls{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+button{
+  padding:12px 28px;
+  border:none;
+  border-radius:999px;
+  font-size:16px;
+  cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease;
+  outline-offset:4px;
+}
+button:focus{box-shadow:0 6px 18px rgba(0,0,0,.25);transform:translateY(-2px)}
+button:active{transform:translateY(0)}
+.yes{
+  background:var(--accent);
+  color:white;
+}
+.no{
+  background:white;
+  color:#333;
+}
+
+/* Share controls */
+.share-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.share-controls button{padding:10px 14px;font-size:14px;border-radius:12px}
+
+/* Audio controls */
+.audio-controls{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:14px}
+.audio-controls button{padding:8px 12px;font-size:14px;border-radius:12px}
+
+/* Result & status */
+#result{
+  font-size:18px;
+  margin-top:14px;
+  font-weight:600;
+  min-height:40px;
+  color:var(--muted);
+}
+
+/* Heart elements */
+.heart{
+  position:fixed;
+  left:50%;
+  transform:translate(-50%,0) scale(.8);
+  pointer-events:none;
+  animation:fly 6s linear forwards;
+  will-change:transform,opacity;
+  z-index:1;
+  user-select:none;
+}
+@keyframes fly{
+  0%{transform:translateY(100vh) scale(.5);opacity:1}
+  100%{transform:translateY(-10vh) scale(2);opacity:0}
+}
+
+/* Reduce motion: disable hearts and background animation */
+@media (prefers-reduced-motion: reduce){
+  .heart{display:none;animation:none}
+}
+
+/* Small screens */
+@media (max-width:480px){
+  h1{font-size:36px}
+  .card{padding:20px;border-radius:16px}
+  .card__photo{width:120px;height:120px}
+}
+
+/* Focus styles for keyboard users */
+button:focus-visible{outline:3px solid rgba(255,255,255,.25);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<main class="card" role="main" aria-labelledby="title">
+  <img class="card__photo"
+       src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500&q=80&auto=format&fit=crop"
+       alt="Photo of sender"
+       loading="lazy" width="160" height="160">
+
+  <h1 id="title">Dear Karuna ❤️</h1>
+
+  <!-- Use aria-live for the typewriter text so screen readers announce updates -->
+  <p id="typing" aria-live="polite" aria-atomic="false"></p>
+
+  <div class="controls" role="group" aria-label="Response options">
+    <button id="yesBtn" class="yes" type="button" aria-pressed="false">Yes ❤️</button>
+    <button id="noBtn" class="no" type="button" aria-pressed="false">Not Yet 🙂</button>
+  </div>
+
+  <!-- Share buttons -->
+  <div class="share-controls" aria-label="Share options">
+    <button id="whatsappBtn" type="button" title="Share on WhatsApp">WhatsApp</button>
+    <button id="telegramBtn" type="button" title="Share on Telegram">Telegram</button>
+    <button id="emailBtn" type="button" title="Share by Email">Email</button>
+    <button id="copyBtn" type="button" title="Copy message">Copy</button>
+    <button id="serverBtn" type="button" title="Generate shareable link via server">Generate link (server)</button>
+  </div>
+
+  <!-- Audio controls -->
+  <div class="audio-controls" aria-label="Music controls">
+    <button id="playPause" type="button" title="Play / Pause music">Play</button>
+    <button id="muteToggle" type="button" title="Mute / Unmute">Mute</button>
+    <label for="audioFile" style="font-size:13px;color:var(--muted);margin-left:6px">Choose music (optional)</label>
+    <input id="audioFile" type="file" accept="audio/*" style="display:inline-block;margin-left:6px" aria-label="Choose background music">
+  </div>
+
+  <div id="result" aria-live="polite"></div>
+
+  <!-- Hidden audio element; no autoplay. Replace music.mp3 or let user select a file. -->
+  <audio id="bgAudio" loop preload="none">
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+</main>
+
+<script>
+(() => {
+  // ====== Configuration ======
+  // If you have a server endpoint that accepts { text } and returns { url },
+  // set SHARE_ENDPOINT to its full URL. Otherwise leave empty and the generate-link action will show instructions.
+  const SHARE_ENDPOINT = ''; // e.g. 'https://example.com/api/share'
+
+  // ====== Message text ======
+  const messageText = `Sometimes life surprises us by bringing someone truly special into our world.
+
+Karuna, every conversation, every smile, and every little moment with you has meant more to me than I can express.
+
+You inspire me to become a better person.
+
+So today, I just want to ask one simple question...
+
+Will you give us a chance to create beautiful memories together? ❤️`;
+
+  const typingEl = document.getElementById('typing');
+  const resultEl = document.getElementById('result');
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+
+  const whatsappBtn = document.getElementById('whatsappBtn');
+  const telegramBtn = document.getElementById('telegramBtn');
+  const emailBtn = document.getElementById('emailBtn');
+  const copyBtn = document.getElementById('copyBtn');
+  const serverBtn = document.getElementById('serverBtn');
+
+  const playPause = document.getElementById('playPause');
+  const muteToggle = document.getElementById('muteToggle');
+  const bgAudio = document.getElementById('bgAudio');
+  const audioFile = document.getElementById('audioFile');
+
+  // Typewriter: respects reduced motion preference
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) {
+    typingEl.textContent = messageText;
+  } else {
+    let i = 0;
+    function step() {
+      if (i < messageText.length) {
+        typingEl.textContent += messageText.charAt(i++);
+        setTimeout(step, 35);
+      }
+    }
+    step();
+  }
+
+  // Hearts (same logic as before)
+  const allowHearts = !reduce;
+  let lastSpawn = 0;
+  const spawnInterval = 250;
+  const maxHearts = 40;
+  const hearts = new Set();
+  function createHeart() {
+    if (!allowHearts) return;
+    const now = Date.now();
+    if (now - lastSpawn < spawnInterval) return;
+    if (hearts.size >= maxHearts) return;
+    lastSpawn = now;
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = '❤️';
+    const left = Math.random() * 90;
+    const size = 12 + Math.random() * 36;
+    h.style.left = left + 'vw';
+    h.style.fontSize = size + 'px';
+    document.body.appendChild(h);
+    hearts.add(h);
+    const remove = () => {
+      h.removeEventListener('animationend', remove);
+      if (h.parentNode) h.parentNode.removeChild(h);
+      hearts.delete(h);
+    };
+    h.addEventListener('animationend', remove);
+    setTimeout(() => {
+      if (h.parentNode) { try { h.parentNode.removeChild(h); } catch(e){} hearts.delete(h); }
+    }, 7000);
+  }
+  let heartInterval = null;
+  if (allowHearts) heartInterval = setInterval(createHeart, spawnInterval);
+
+  function lockButtons() {
+    yesBtn.disabled = true;
+    noBtn.disabled = true;
+    yesBtn.setAttribute('aria-pressed', 'true');
+    noBtn.setAttribute('aria-pressed', 'true');
+  }
+
+  yesBtn.addEventListener('click', () => {
+    resultEl.textContent = '🌹 Thank you, Karuna! You just made my day. ❤️';
+    lockButtons();
+    if (allowHearts) {
+      for (let k = 0; k < 60; k++) setTimeout(createHeart, k * 60);
+    }
+  });
+
+  noBtn.addEventListener('click', () => {
+    resultEl.textContent = "Thank you for being honest. I'll always respect your feelings and wish you happiness. 💐";
+    lockButtons();
+  });
+
+  // ====== Share helpers ======
+  function getShareText() {
+    // Include the message plus the current page link for convenience
+    const url = window.location.href;
+    return `${messageText}\n\n-- Shared from: ${url}`;
+  }
+
+  function openInNewTab(url) {
+    window.open(url, '_blank', 'noopener');
+  }
+
+  whatsappBtn.addEventListener('click', () => {
+    const text = getShareText();
+    const url = 'https://wa.me/?text=' + encodeURIComponent(text);
+    openInNewTab(url);
+  });
+
+  telegramBtn.addEventListener('click', () => {
+    const url = window.location.href;
+    // Telegram's share API: url + text
+    const turl = 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(messageText.slice(0, 240));
+    openInNewTab(turl);
+  });
+
+  emailBtn.addEventListener('click', () => {
+    const subject = 'A message for Karuna';
+    const body = getShareText();
+    const mailto = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto;
+  });
+
+  copyBtn.addEventListener('click', async () => {
+    const text = getShareText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        resultEl.textContent = 'Message copied to clipboard. Paste it into any chat or email.';
+      } catch (err) {
+        resultEl.textContent = 'Copy failed — you can select the message and copy manually.';
+      }
+    } else {
+      // Fallback: open a prompt with text selected
+      prompt('Copy the message below (Ctrl/Cmd+C):', text);
+    }
+    // clear status after a few seconds
+    setTimeout(() => { if (resultEl.textContent.startsWith('Message')) resultEl.textContent = ''; }, 5000);
+  });
+
+  serverBtn.addEventListener('click', async () => {
+    const text = getShareText();
+    if (!SHARE_ENDPOINT) {
+      resultEl.innerHTML = 'No server endpoint configured. To enable "Generate link (server)", set SHARE_ENDPOINT in the script to your server URL that accepts { text } and returns { url }.';
+      return;
+    }
+    resultEl.textContent = 'Generating link…';
+    try {
+      const res = await fetch(SHARE_ENDPOINT, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ text })
+      });
+      if (!res.ok) throw new Error(`Server returned ${res.status}`);
+      const json = await res.json();
+      if (json && json.url) {
+        resultEl.innerHTML = `Shareable link created: <a href="${json.url}" target="_blank" rel="noopener">${json.url}</a>`;
+        openInNewTab(json.url);
+      } else {
+        throw new Error('Invalid server response');
+      }
+    } catch (err) {
+      resultEl.textContent = 'Could not generate link: ' + err.message;
+    }
+  });
+
+  // ====== Audio controls ======
+  // Start only after user interaction (playPause click)
+  // Persist muted state in localStorage
+  const LS_MUTED_KEY = 'forKaruna_muted';
+  const LS_AUTOPLAY_KEY = 'forKaruna_playing';
+
+  function updateAudioButtons() {
+    playPause.textContent = bgAudio.paused ? 'Play' : 'Pause';
+    muteToggle.textContent = bgAudio.muted ? 'Muted' : 'Unmuted';
+  }
+
+  // Initialize mute from storage
+  try {
+    const savedMuted = localStorage.getItem(LS_MUTED_KEY);
+    if (savedMuted !== null) bgAudio.muted = savedMuted === '1';
+  } catch (e) {}
+
+  updateAudioButtons();
+
+  playPause.addEventListener('click', async () => {
+    try {
+      if (bgAudio.paused) {
+        await bgAudio.play();
+        playPause.textContent = 'Pause';
+      } else {
+        bgAudio.pause();
+        playPause.textContent = 'Play';
+      }
+      // remember that user started audio
+      try { localStorage.setItem(LS_AUTOPLAY_KEY, bgAudio.paused ? '0' : '1'); } catch(e){}
+    } catch (err) {
+      resultEl.textContent = 'Unable to play audio — browser may block autoplay without user gesture or file is missing.';
+    }
+  });
+
+  muteToggle.addEventListener('click', () => {
+    bgAudio.muted = !bgAudio.muted;
+    try { localStorage.setItem(LS_MUTED_KEY, bgAudio.muted ? '1' : '0'); } catch(e){}
+    updateAudioButtons();
+  });
+
+  // Allow user to pick a local music file (optional)
+  audioFile.addEventListener('change', (ev) => {
+    const f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    const url = URL.createObjectURL(f);
+    bgAudio.src = url;
+    resultEl.textContent = `Loaded "${f.name}". Press Play to start.`;
+  });
+
+  // If the default music file is missing, playing will show an error in the console
+  // Clean up on unload
+  window.addEventListener('beforeunload', () => {
+    if (heartInterval) clearInterval(heartInterval);
+    hearts.forEach(h => h.remove());
+    hearts.clear();
+  });
+
+  // Shortcut: pressing 's' focuses share copy button (useful for quick sharing)
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 's' && !e.metaKey && !e.ctrlKey) {
+      try { copyBtn.focus(); } catch(e){}
+    } else if (e.key === 'Escape') {
+      resultEl.textContent = '';
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
